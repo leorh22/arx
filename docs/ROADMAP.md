@@ -1,31 +1,26 @@
 # Roadmap
 
-Phases are incremental planning steps, not committed release dates or finalized priorities. Checked tasks reflect only what is verifiable in this repository; see the [README](../README.md) for current status.
+Phases describe the proposed sequence of work. Checked tasks record verified progress. See the [README](../README.md) for the current implementation.
 
-1. **Project preparation**
-   - [x] Create the Flutter and Dart project scaffold with an Android target.
-   - [ ] Define development conventions and supported target configurations.
-2. **Requirements and threat modeling**
-   - [x] Record initial [requirements](REQUIREMENTS.md) and [threat model](SECURITY.md).
-   - [ ] Review and approve initial release scope, priorities, and security assumptions.
-3. **Architecture and dependency evaluation**
-   - [x] Record conceptual [architecture](ARCHITECTURE.md) and pending decisions.
-   - [ ] Evaluate libraries, platform services, storage, backup formats, and cryptographic parameters; approve decisions before implementation.
-4. **Design system and interface foundations**
-   - [ ] Validate accessibility, contrast, navigation, and screen designs.
-   - [ ] Build the original Material 3 design system with light, dark, and system themes.
-5. **Secure vault and key management**
-   - [ ] Implement and review vault creation, encrypted local storage, master-password access, optional recovery-key access, biometric access, and automatic locking.
-6. **Item management**
-   - [ ] Implement login credentials, payment cards, secure notes, custom fields, and create/read/update/delete flows.
-7. **Organization and search**
-   - [ ] Add search, favorites, categories, folders, tags, and recently deleted items.
-8. **Password generation and additional security features**
-   - [ ] Add password and passphrase generators, reauthentication flows, clipboard clearing, and supported screen protection.
-9. **Backup and recovery**
-   - [ ] Implement encrypted local backup and verified restoration, plus safeguarded import/export and recovery-key rotation.
-10. **Testing, hardening, and Android release preparation**
-    - [ ] Test security properties and failure cases, review dependencies and platform configuration, and prepare an Android release.
-11. **Future platform support and cloud synchronization**
-    - [ ] Evaluate additional item types, TOTP, password history, attachments, auditing, multiple vaults, and Android autofill.
-    - [ ] Evaluate Windows, browser extensions, passkeys, encrypted cloud backup, and cross-device synchronization.
+## Completed preparation
+
+- [x] Create the Flutter and Dart project scaffold with an Android target.
+- [x] Record initial [requirements](REQUIREMENTS.md) and the [threat model](SECURITY.md).
+- [x] Complete the initial technical evaluation of architecture, candidate dependencies, encrypted storage, and key management. Record adopted directions and remaining decisions in [Architecture](ARCHITECTURE.md) and [Security](SECURITY.md).
+
+## Upcoming stages
+
+1. **Application structure and design system**
+   - [ ] Establish feature folders and constructor-based composition. Build the centralized Material 3 design system with light, dark, and system themes.
+2. **Fictional Web preview**
+   - [ ] Create the dedicated Web entry point and in-memory data source. Verify that the preview builds and runs without production vault adapters.
+3. **Core UI and navigation**
+   - [ ] Build and validate the core screens, navigation, accessibility, and contrast using Flutter's built-in navigation and state tools.
+4. **Secure storage and cryptography proof of concept**
+   - [ ] Evaluate SQLCipher and the candidate cryptographic library using fictional data. Verify runtime engine detection, encrypted auxiliary files, backup consistency, migrations, restoration, and performance. Evaluate the device key adapter and biometric guarantees before selecting an implementation.
+5. **Final storage and key management decisions**
+   - [ ] Review proof of concept results and approve the storage and backup formats, key management, biometric policy, platform requirements, and dependencies. Confirm the initial release scope and priorities.
+6. **Production vault implementation**
+   - [ ] Implement vault creation, session authorization and locking, persistence, and approved unlock methods. Add item management, organization, search, generators, and backup and recovery flows as approved. Verify failure handling and security properties before Android release preparation.
+
+Future features, Windows support, and encrypted cloud synchronization remain in [Requirements](REQUIREMENTS.md).

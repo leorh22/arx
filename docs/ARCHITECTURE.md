@@ -1,26 +1,31 @@
 # Architecture
 
-This is a conceptual architecture for planning. Storage format, libraries, state management, database schema, cryptographic parameters, and platform integration remain undecided. See [Security](SECURITY.md) for requirements and threats.
+The directions below guide future implementation. The repository currently contains a UI prototype. See [Security](SECURITY.md) for key management and [Roadmap](ROADMAP.md) for implementation stages.
 
-## Goals and constraints
+## Adopted architecture
 
-- Keep core vault operations offline and independent of registration or network access.
-- Separate interface, vault domain logic, persistence, and platform-specific services so Android can ship first and Windows can be evaluated later.
-- Treat Web as a fictional-data interface preview only; it is not a production vault implementation.
-- Support multiple item types over time without committing now to a schema or migration design.
-- Keep code modular and maintainable without unnecessary abstraction. Sensitive metadata needs protection alongside item contents.
+- Organize code by feature and apply a simplified Clean Architecture. Separate presentation, domain, data, and infrastructure where the responsibilities justify a boundary. Keep core vault operations offline and independent of registration.
+- Presentation handles rendering, navigation, and view state. Domain services own vault rules and session transitions. Data handles persistence, transactions, and mapping. Infrastructure adapts the database, cryptographic libraries, file system, and platform APIs. Data and infrastructure can live together until separating them adds value.
+- Inject dependencies through constructors and compose them at the application entry point. Use interfaces at meaningful boundaries, such as persistence and device key access, where implementations can vary or tests need substitutes. Keep simple operations direct.
+- The vault service enforces authorization independently of routes and UI state. Keep cryptographic keys out of presentation state.
+- Use separate entry points and dependency composition for production and the fictional Web preview. Share UI components where useful. The Web entry point uses fictional data in memory and excludes production vault, persistence, key access, and import implementations from its import graph.
 
-## Conceptual vault lifecycle
+## Initial UI implementation
 
-1. **Create:** Generate an independent random vault encryption key. Establish master-password-based access and optionally generate an emergency recovery key. Persist only appropriately protected key material and encrypted vault data.
-2. **Unlock:** Verify and use one authorized cryptographic unlock path to obtain the vault key. A biometric path, if available, must release platform-protected key material rather than rely on a boolean result.
-3. **Use:** Decrypt only what is needed for an active operation, manage items locally, and minimize plaintext exposure. Search and organization must respect protection of sensitive metadata.
-4. **Lock:** Stop access to the vault key and clear transient secrets where feasible, including clipboard content after a defined period.
-5. **Change access:** Require appropriate reauthentication to change master-password access, biometric access, or the optional recovery key. Regeneration or revocation updates the current vault; older backups can retain earlier access paths.
-6. **Back up and restore:** Produce encrypted, integrity-protected backups. Restore only from a compatible backup after authorization and validation; recovery cannot reconstruct a missing vault without such a copy.
+- Use Flutter's built-in `Navigator` and use `ValueNotifier` or `ChangeNotifier` where shared or reactive state calls for it.
+- Build a centralized, customized Material 3 design system for theme tokens and reusable components. Follow the [interface requirements](REQUIREMENTS.md).
+- Keep the UI foundation free of new dependencies. Retain Flutter 3.35.7 and Dart 3.9.2, the SDK versions verified during the evaluation. Upgrade only when necessary and explicitly approved.
 
-The vault key is independent of the master password. Each enabled access method must protect access to it cryptographically. Exact wrapping, rotation, persistence, and backup protocols require design and review before implementation.
+## Dependency strategy
 
-## Pending design work
+- Defer Riverpod and GoRouter until concrete state management or navigation requirements justify them.
+- Evaluate `cryptography` during secure vault work. Evaluate `cryptography_flutter` only if performance measurements justify native acceleration.
+- Evaluate Drift and `path_provider` during persistence work. Drift's recommended encrypted backend differs from SQLCipher, so verify the specific integration if both are considered. Treat a directory API and OS backup exclusions as separate controls.
+- Evaluate `flutter_secure_storage` against a dedicated Android Keystore adapter. The [biometric requirements](SECURITY.md#biometric-unlocking) apply to either path.
+- Evaluate stable, portable identifiers and the need for a dependency such as `uuid` before finalizing the vault data format.
 
-Evaluate storage and cryptographic libraries, lifecycle handling, platform security APIs, import/export formats, item representation, backup compatibility, and test strategy. Record and approve decisions before building the secure vault. Future cloud sync must preserve end-to-end encryption and offline operation.
+## Encrypted storage proof of concept
+
+SQLCipher is the preferred candidate for the first proof of concept because page encryption can protect sensitive metadata and indexes while preserving local SQL search. Production adoption requires separate approval. Authenticated encryption per record remains an alternative. If evaluated, include sensitive metadata in the encrypted payload and measure search in memory. Defer combining both approaches until a concrete requirement justifies the added complexity.
+
+Verify the actual encryption engine loaded at runtime and fail closed when it is unavailable. Validate protection of the database, WAL, journals, and temporary files with the packaged Android build. Test consistent encrypted backups, migration, interruption, and restoration. Record performance and integration results before approving a storage engine, data format, schema, or migration design.
