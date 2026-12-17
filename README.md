@@ -1,16 +1,25 @@
-# arx
+# Arx
 
-A new Flutter project.
+Arx is a private, offline-first, multipurpose digital vault built with Flutter and Dart. Android is the primary target; Windows is a future target. Web is for development previews with fictional data only and is not a production platform.
 
-## Getting Started
+The repository currently contains a basic Flutter interface with a sample item. Vault creation, encryption, persistence, and other product features are not implemented. Release scope and priorities remain proposed until approved.
 
-This project is a starting point for a Flutter application.
+## Development
 
-A few resources to get you started if this is your first Flutter project:
+From the repository root, with a configured Flutter SDK:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```sh
+flutter pub get
+flutter run -d chrome
+flutter analyze
+flutter test
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The Chrome command is only for interface previews. Use fictional data; do not enter real credentials.
+
+## Documentation
+
+- [Requirements](docs/REQUIREMENTS.md)
+- [Security and threat model](docs/SECURITY.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
