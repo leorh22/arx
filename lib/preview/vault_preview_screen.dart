@@ -1,78 +1,117 @@
 import 'package:flutter/material.dart';
 
-import '../app/theme/app_spacing.dart';
-import '../features/vault/presentation/widgets/password_card.dart';
+import '../app/app_shell.dart';
+import '../app/arx_app.dart';
+import '../features/generator/presentation/screens/generator_screen.dart';
+import '../features/settings/presentation/screens/settings_screen.dart';
+import '../features/vault/presentation/screens/new_item_screen.dart';
+import '../features/vault/presentation/screens/vault_home_screen.dart';
+import '../features/vault/presentation/screens/vault_item_details_screen.dart';
+import '../features/vault/presentation/screens/vault_items_screen.dart';
+import '../features/vault/presentation/vault_item.dart';
 import 'fictional_vault_items.dart';
 
-class VaultPreviewScreen extends StatefulWidget {
-  const VaultPreviewScreen({super.key});
+class ArxPreviewApp extends StatefulWidget {
+  const ArxPreviewApp({super.key});
 
   @override
-  State<VaultPreviewScreen> createState() => _VaultPreviewScreenState();
+  State<ArxPreviewApp> createState() => _ArxPreviewAppState();
 }
 
-class _VaultPreviewScreenState extends State<VaultPreviewScreen> {
-  String _query = '';
+class _ArxPreviewAppState extends State<ArxPreviewApp> {
+  ThemeMode _themeMode = ThemeMode.system;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final visibleItems = fictionalVaultItems.where(
-      (item) =>
-          item.title.toLowerCase().contains(_query) ||
-          item.username.toLowerCase().contains(_query),
+    return ArxApp(
+      title: 'Arx – Development preview',
+      themeMode: _themeMode,
+      home: _VaultPreviewScreen(
+        themeMode: _themeMode,
+        onThemeChanged: (mode) => setState(() => _themeMode = mode),
+      ),
     );
+  }
+}
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Arx')),
-      body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.medium),
-              children: [
-                Text(
-                  'Development preview · Fictional data',
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.primary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.small),
-                Text('My Password Vault', style: theme.textTheme.headlineSmall),
-                const SizedBox(height: AppSpacing.large),
-                TextField(
-                  onChanged: (value) => setState(() {
-                    _query = value.trim().toLowerCase();
-                  }),
-                  decoration: const InputDecoration(
-                    labelText: 'Search passwords',
-                    prefixIcon: Icon(Icons.search),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.extraLarge),
-                Text('Favorites', style: theme.textTheme.titleMedium),
-                const SizedBox(height: AppSpacing.small),
-                if (visibleItems.isEmpty)
-                  Text(
-                    'No matching items.',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                for (final item in visibleItems)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.small),
-                    child: PasswordCard(
-                      title: item.title,
-                      username: item.username,
-                    ),
-                  ),
-              ],
-            ),
-          ),
+class _VaultPreviewScreen extends StatefulWidget {
+  const _VaultPreviewScreen({
+    required this.themeMode,
+    required this.onThemeChanged,
+  });
+
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeChanged;
+
+  @override
+  State<_VaultPreviewScreen> createState() => _VaultPreviewScreenState();
+}
+
+class _VaultPreviewScreenState extends State<_VaultPreviewScreen> {
+  AppDestination _destination = AppDestination.home;
+  int _browseRequest = 0;
+  VaultItemType? _initialCategory;
+  bool _initialFavoritesOnly = false;
+
+  void _browseItems({VaultItemType? category, bool favoritesOnly = false}) {
+    setState(() {
+      _browseRequest++;
+      _initialCategory = category;
+      _initialFavoritesOnly = favoritesOnly;
+      _destination = AppDestination.items;
+    });
+  }
+
+  void _openItem(VaultItem item) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => VaultItemDetailsScreen(
+          item: item,
+          status: 'Fictional preview item',
         ),
+      ),
+    );
+  }
+
+  void _openNewItem() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    Navigator.of(
+      context,
+    ).push<void>(MaterialPageRoute(builder: (_) => const NewItemScreen()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppShell(
+      destination: _destination,
+      onDestinationSelected: (destination) =>
+          setState(() => _destination = destination),
+      status: 'Development preview',
+      floatingActionButton: _destination == AppDestination.home
+          ? FloatingActionButton.extended(
+              onPressed: _openNewItem,
+              icon: const Icon(Icons.add),
+              label: const Text('New item'),
+            )
+          : null,
+      home: VaultHomeScreen(
+        items: fictionalVaultItems,
+        onItemSelected: _openItem,
+        onFavoritesSelected: () => _browseItems(favoritesOnly: true),
+        onCategorySelected: (category) => _browseItems(category: category),
+      ),
+      items: VaultItemsScreen(
+        key: ValueKey(_browseRequest),
+        items: fictionalVaultItems,
+        initialCategory: _initialCategory,
+        initialFavoritesOnly: _initialFavoritesOnly,
+        onItemSelected: _openItem,
+      ),
+      generator: const GeneratorScreen(),
+      settings: SettingsScreen(
+        themeMode: widget.themeMode,
+        onThemeChanged: widget.onThemeChanged,
       ),
     );
   }

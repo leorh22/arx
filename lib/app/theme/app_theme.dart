@@ -5,6 +5,8 @@ import 'app_spacing.dart';
 import 'app_typography.dart';
 
 abstract final class AppTheme {
+  static const componentRadius = BorderRadius.all(Radius.circular(12));
+
   static final light = _build(Brightness.light);
   static final dark = _build(Brightness.dark);
 
@@ -28,9 +30,9 @@ abstract final class AppTheme {
     );
     final base = ThemeData(useMaterial3: true, colorScheme: colors);
     final typography = AppTypography.apply(base.textTheme);
-    const radius = BorderRadius.all(Radius.circular(12));
+
     final border = OutlineInputBorder(
-      borderRadius: radius,
+      borderRadius: componentRadius,
       borderSide: BorderSide(color: colors.outline),
     );
 
@@ -45,11 +47,40 @@ abstract final class AppTheme {
           color: colors.onSurface,
         ),
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colors.surface,
+        indicatorColor: colors.primaryContainer,
+        elevation: 0,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? colors.onPrimaryContainer
+                : colors.onSurfaceVariant,
+          ),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => typography.labelMedium?.copyWith(
+            color: states.contains(WidgetState.selected)
+                ? colors.onSurface
+                : colors.onSurfaceVariant,
+          ),
+        ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: colors.primary,
+        foregroundColor: colors.onPrimary,
+        elevation: 2,
+        focusElevation: 3,
+        hoverElevation: 3,
+        highlightElevation: 2,
+        extendedTextStyle: typography.labelLarge,
+        shape: const RoundedRectangleBorder(borderRadius: componentRadius),
+      ),
       cardTheme: CardThemeData(
         color: colors.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: const RoundedRectangleBorder(borderRadius: radius),
+        shape: const RoundedRectangleBorder(borderRadius: componentRadius),
       ),
       listTileTheme: ListTileThemeData(
         titleTextStyle: typography.titleMedium?.copyWith(
@@ -66,6 +97,7 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: colors.surface,
+        hintStyle: TextStyle(color: colors.onSurfaceVariant),
         labelStyle: TextStyle(color: colors.onSurfaceVariant),
         floatingLabelStyle: TextStyle(color: colors.primary),
         prefixIconColor: colors.onSurfaceVariant,

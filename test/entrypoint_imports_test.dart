@@ -23,17 +23,23 @@ void main() {
     final files = _localImportGraph('main_preview.dart');
     expect(files, contains('preview/fictional_vault_items.dart'));
     expect(files, contains('preview/vault_preview_screen.dart'));
+    expect(files, contains('app/app_shell.dart'));
+    expect(files, isNot(contains(_productionScreen)));
     expect(
       files,
       everyElement(
-        anyOf(
+        anyOf([
           'main_preview.dart',
           'preview/fictional_vault_items.dart',
           'preview/vault_preview_screen.dart',
           'app/arx_app.dart',
-          'features/vault/presentation/widgets/password_card.dart',
+          'app/app_shell.dart',
+          startsWith('shared/widgets/'),
+          startsWith('features/vault/presentation/'),
+          startsWith('features/generator/presentation/'),
+          startsWith('features/settings/presentation/'),
           startsWith('app/theme/'),
-        ),
+        ]),
       ),
     );
   });

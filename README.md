@@ -2,7 +2,7 @@
 
 Arx is a private, offline-first, multipurpose digital vault built with Flutter and Dart. Android is the primary target. Windows is a future target. Web is reserved for development previews with fictional data.
 
-The production app currently shows a vault availability notice. The separate Web preview shows sample items held in memory and uses the same Material 3 light and dark themes as production. Both follow the system theme. Vault creation, authentication, encryption, and persistence are pending. Release scope and priorities remain proposed until approved.
+The production app currently shows a vault availability notice. The separate Web preview supports browsing fictional items, viewing item details, and choosing a theme for the current session. Both entry points share the Material 3 themes and default to the system theme. Vault creation, authentication, encryption, and persistence are pending. Release scope and priorities remain proposed until approved.
 
 ## Development
 

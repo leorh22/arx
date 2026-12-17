@@ -13,6 +13,7 @@ The directions below guide future implementation. Production currently shows a v
 ## Initial UI implementation
 
 - Use Flutter's built-in `Navigator` and use `ValueNotifier` or `ChangeNotifier` where shared or reactive state calls for it.
+- The preview composes a reusable tab shell in `lib/app/` with screens under each feature's presentation folder. The shell keeps tab widgets mounted to preserve browsing state. The preview owns the fictional dataset and theme choice in memory and supplies data and navigation callbacks to the screens.
 - Build a centralized, customized Material 3 design system for theme tokens and reusable components. Follow the [interface requirements](REQUIREMENTS.md).
 - Keep the UI foundation free of new dependencies. Retain Flutter 3.35.7 and Dart 3.9.2, the SDK versions verified during the evaluation. Upgrade only when necessary and explicitly approved.
 

@@ -3,10 +3,16 @@ import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 
 class ArxApp extends StatelessWidget {
-  const ArxApp({super.key, required this.title, required this.home});
+  const ArxApp({
+    super.key,
+    required this.title,
+    required this.home,
+    this.themeMode = ThemeMode.system,
+  });
 
   final String title;
   final Widget home;
+  final ThemeMode themeMode;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +21,7 @@ class ArxApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
       home: home,
     );
   }
