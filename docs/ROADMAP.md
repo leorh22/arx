@@ -8,12 +8,12 @@ Phases describe the proposed sequence of work. Checked tasks record verified pro
 - [x] Record initial [requirements](REQUIREMENTS.md) and the [threat model](SECURITY.md).
 - [x] Complete the initial technical evaluation of architecture, candidate dependencies, encrypted storage, and key management. Record adopted directions and remaining decisions in [Architecture](ARCHITECTURE.md) and [Security](SECURITY.md).
 
-## Upcoming stages
+## Implementation stages
 
 1. **Application structure and design system**
-   - [ ] Establish feature folders and constructor-based composition. Build the centralized Material 3 design system with light, dark, and system themes.
+   - [x] Establish feature-first folders and separate entry-point composition. Verify the centralized Material 3 design system with light and dark themes that follow the system setting.
 2. **Fictional Web preview**
-   - [ ] Create the dedicated Web entry point and in-memory data source. Verify that the preview builds and runs without production vault adapters.
+   - [x] Build the dedicated Web entry point with fictional data in memory. Verify both startup flows in widget tests and check that the entry points have isolated import graphs.
 3. **Core UI and navigation**
    - [ ] Build and validate the core screens, navigation, accessibility, and contrast using Flutter's built-in navigation and state tools.
 4. **Secure storage and cryptography proof of concept**

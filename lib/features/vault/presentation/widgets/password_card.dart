@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
 class PasswordCard extends StatelessWidget {
-  const PasswordCard({super.key});
+  const PasswordCard({super.key, required this.title, required this.username});
+
+  final String title;
+  final String username;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
         leading: const Icon(Icons.lock),
-        title: const Text('GitHub'),
-        subtitle: const Text('leo@example.com'),
-        trailing: const Icon(Icons.chevron_right),
+        title: Text(title),
+        subtitle: Text(username),
       ),
     );
   }

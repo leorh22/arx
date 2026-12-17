@@ -1,21 +1,36 @@
 # Arx
 
-Arx is a private, offline-first, multipurpose digital vault built with Flutter and Dart. Android is the primary target; Windows is a future target. Web is for development previews with fictional data only and is not a production platform.
+Arx is a private, offline-first, multipurpose digital vault built with Flutter and Dart. Android is the primary target. Windows is a future target. Web is reserved for development previews with fictional data.
 
-The repository currently contains a basic Flutter interface with a sample item. Vault creation, encryption, persistence, and other product features are not implemented. Release scope and priorities remain proposed until approved.
+The production app currently shows a vault availability notice. The separate Web preview shows sample items held in memory and uses the same Material 3 light and dark themes as production. Both follow the system theme. Vault creation, authentication, encryption, and persistence are pending. Release scope and priorities remain proposed until approved.
 
 ## Development
 
-From the repository root, with a configured Flutter SDK:
+Run these commands from the repository root with the configured Flutter SDK.
 
 ```sh
 flutter pub get
-flutter run -d chrome
-flutter analyze
-flutter test
 ```
 
-The Chrome command is only for interface previews. Use fictional data; do not enter real credentials.
+Start the production entry point on a connected Android device or emulator. Use `flutter devices` to find its ID and replace `ANDROID_DEVICE_ID` below.
+
+```sh
+flutter run -d ANDROID_DEVICE_ID --target=lib/main.dart
+```
+
+Start the fictional Web preview in Chrome.
+
+```sh
+flutter run -d chrome --target=lib/main_preview.dart
+```
+
+Use fictional data in the preview. A local preview build and the project checks can be run with these commands.
+
+```sh
+flutter analyze
+flutter test
+flutter build web --target=lib/main_preview.dart --no-pub
+```
 
 ## Documentation
 

@@ -1,6 +1,6 @@
 # Architecture
 
-The directions below guide future implementation. The repository currently contains a UI prototype. See [Security](SECURITY.md) for key management and [Roadmap](ROADMAP.md) for implementation stages.
+The directions below guide future implementation. Production currently shows a vault availability screen. The development preview composes the vault UI with fictional in-memory data. Both entry points share the Material app and theme. See [Security](SECURITY.md) for key management and [Roadmap](ROADMAP.md) for implementation stages.
 
 ## Adopted architecture
 
