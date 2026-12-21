@@ -1,0 +1,3 @@
+SQLite and its Android bindings are dedicated to the public domain.
+This product includes software developed by the SQLite Project.
+https://www.sqlite.org/copyright.html
